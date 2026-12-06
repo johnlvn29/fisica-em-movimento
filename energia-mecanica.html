@@ -49,7 +49,8 @@
         <a href="#elastica">Energia potencial elástica</a>
         <a href="#sistemas">Conservação e dissipação</a>
         <a href="#experimentos">Experimente</a>
-        <a href="#desafio">Desafio final</a>
+        <a href="#quiz-energia">Quiz rápido</a>
+        <a href="#desafio">Missão final</a>
       </aside>
 
       <div class="unit-content">
@@ -116,6 +117,19 @@
           <a class="coming-lab lab-active" href="laboratorio.html"><span>⚙</span><div><strong>Nosso laboratório virtual</strong><p>Controle a altura, a massa e o atrito. Observe as transformações de energia na pista.</p></div><span class="coming-label">EXPERIMENTAR ↗</span></a>
         </section>
 
+        <section class="energy-quiz" id="quiz-energia">
+          <div class="quiz-heading">
+            <span class="eyebrow">TESTE SEUS CONHECIMENTOS</span>
+            <h2>Quiz rápido: Energia Mecânica</h2>
+            <p>Responda às cinco questões e descubra quanto você aprendeu nesta unidade.</p>
+          </div>
+          <div class="quiz-progress" aria-live="polite"><span id="quizProgressText">Questão 1 de 5</span><div class="quiz-progress-track"><span id="quizProgressBar"></span></div></div>
+          <div id="quizQuestionArea" class="quiz-question-area" aria-live="polite"></div>
+          <div id="quizFeedback" class="quiz-feedback" role="status" aria-live="polite" hidden></div>
+          <div class="quiz-controls"><button type="button" id="quizCheck" class="quiz-button" disabled>Confirmar resposta</button><button type="button" id="quizNext" class="quiz-button quiz-button-secondary" hidden>Próxima questão →</button></div>
+          <div id="quizResult" class="quiz-result" hidden></div>
+        </section>
+
         <section class="challenge-panel mission-final-panel" id="desafio">
           <div><span class="eyebrow">MISSÃO FINAL</span><h2>Preparado para o desafio?</h2><p>Depois de estudar e experimentar, chegou a hora de colocar seus conhecimentos em ação. Entre em Energia City e ajude a recuperar os cinco fragmentos de energia!</p><a class="mission-final-button" href="missao-energia.html">Conhecer a Missão Energia <span aria-hidden="true">→</span></a></div>
           <div class="mission-final-art" aria-hidden="true"><span class="mission-final-orb">⚡</span><span class="mission-final-star star-one">✦</span><span class="mission-final-star star-two">✧</span><span class="mission-final-chip">5 MISSÕES</span></div>
@@ -125,5 +139,6 @@
   </main>
   <footer><a class="brand footer-brand" href="index.html#inicio"><span class="brand-icon">⚛</span><span><strong>Física em Movimento</strong><small>Aprender, descobrir, transformar</small></span></a><span>© <span id="year"></span> • Unidade de Energia Mecânica</span><a href="#comece">Voltar ao início ↑</a></footer>
   <script src="script.js"></script>
+  <script src="quiz-energia.js"></script>
 </body>
 </html>
