@@ -38,3 +38,6 @@
 .quiz-result strong{display:block;font:900 30px 'Nunito Sans',sans-serif;color:#2864d7}
 .quiz-result p{font-size:12px;color:#65758b;line-height:1.7}
 @media(max-width:600px){.energy-quiz{padding:19px}.quiz-question-card{padding:17px}.quiz-question-card h3{font-size:16px}.quiz-progress{gap:9px}}
+
+.quiz-source{display:block;margin-bottom:12px;color:#3471df;font-size:10px;font-weight:800;line-height:1.5;letter-spacing:.2px}
+.quiz-question-card h3{line-height:1.6}
