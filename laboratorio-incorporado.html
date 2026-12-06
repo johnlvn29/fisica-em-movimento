@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Montanha-russa da Energia | Laboratório</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="laboratorio.css">
+  <style>
+    html,body{margin:0;padding:0;background:#f5f8fd}
+    .lab-wrap{padding:12px 0 22px}
+    .lab-investigate{margin:0 0 12px;padding:22px}
+    .lab-investigate h2{font-size:20px}
+    @media(max-width:800px){.lab-wrap{padding:10px 0 18px}.lab-investigate{margin:0 0 12px}}
+  </style>
+</head>
+<body class="unit-page">
+  <section class="lab-wrap" id="simulador">
+    <div class="sim-card">
+      <div class="sim-title"><div><span class="eyebrow">SIMULAÇÃO INTERATIVA</span><h2>Uma bolinha na pista</h2></div><span class="live-tag">● AO VIVO</span></div>
+      <canvas id="trackCanvas" width="900" height="360" aria-label="Animação de uma bolinha descendo uma pista de montanha-russa"></canvas>
+      <div class="sim-controls">
+        <label>Massa da bolinha <strong id="massValue">2 kg</strong><input id="massInput" type="range" min="1" max="5" step="0.5" value="2"></label>
+        <label>Altura inicial <strong id="heightValue">1.5 m</strong><input id="heightInput" type="range" min="0.8" max="1.8" step="0.1" value="1.5"></label>
+        <label class="switch-label"><input id="frictionInput" type="checkbox"> <span class="switch-ui"></span><span><strong>Ativar atrito</strong><small>Simule a dissipação de energia mecânica</small></span></label>
+      </div>
+      <div class="sim-buttons"><button id="playButton" class="button button-primary" type="button">▶ Iniciar movimento</button><button id="resetButton" class="button button-light" type="button">↺ Reiniciar</button></div>
+      <p id="statusText" class="status-text" role="status">Atrito desligado: a energia mecânica se conserva no modelo.</p>
+    </div>
+    <aside class="energy-card">
+      <span class="eyebrow">ACOMPANHE AS TRANSFORMAÇÕES</span><h2>Energia do sistema</h2>
+      <div class="energy-row"><div><span>Potencial gravitacional</span><strong id="epNumber">— J</strong></div><div class="energy-track"><div id="epBar" class="energy-fill ep-fill"></div></div></div>
+      <div class="energy-row"><div><span>Cinética</span><strong id="ecNumber">— J</strong></div><div class="energy-track"><div id="ecBar" class="energy-fill ec-fill"></div></div></div>
+      <div class="energy-row"><div><span>Energia dissipada</span><strong id="dissNumber">— J</strong></div><div class="energy-track"><div id="dissBar" class="energy-fill diss-fill"></div></div></div>
+      <div class="energy-total"><span>Energia mecânica atual</span><strong id="emNumber">— J</strong></div>
+      <div class="energy-total total-muted"><span>Energia total contabilizada</span><strong id="totalNumber">— J</strong></div>
+      <p class="energy-note">Valores aproximados de um modelo didático simplificado. A energia potencial é medida em relação à base da pista.</p>
+    </aside>
+  </section>
+  <section class="lab-investigate">
+    <div><span class="eyebrow">ROTEIRO DE INVESTIGAÇÃO</span><h2>Agora é sua vez de investigar!</h2><p>Faça previsões, teste na simulação e compare os resultados.</p></div>
+    <ol>
+      <li>Com o atrito desligado, o que acontece com a energia potencial quando a bolinha desce?</li>
+      <li>O que muda na energia cinética quando você aumenta a massa?</li>
+      <li>Ative o atrito. A energia mecânica permanece constante?</li>
+      <li>Mesmo com atrito, a energia total contabilizada desaparece?</li>
+    </ol>
+    <div class="lab-note"><strong>Importante:</strong> este é um modelo introdutório. A pista e o atrito foram simplificados para destacar as transformações de energia; não representa todos os detalhes de uma montanha-russa real.</div>
+  </section>
+  <script src="laboratorio.js"></script>
+</body>
+</html>
