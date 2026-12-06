@@ -4,3 +4,5 @@
 @media(max-width:520px){.unit-hero{display:block}.unit-illustration{margin:12px auto 0}.unit-meta{gap:10px}.welcome-panel{padding:21px}.lesson-heading h2{font-size:21px}.system-grid{grid-template-columns:1fr}.experiment-panel{padding:20px}.challenge-panel{flex-wrap:wrap}.challenge-panel .coming-label{margin-left:0}}
 
 .lab-active{text-decoration:none;cursor:pointer;transition:.2s}.lab-active:hover{background:#edf4ff;border-color:#9db9e3;transform:translateY(-2px)}
+
+.lesson-access-link{display:inline-block;margin-top:14px;padding:11px 14px;border-radius:8px;background:#edf3ff;color:#2864d7;font-size:11px;font-weight:900;transition:.2s}.lesson-access-link:hover{background:#dfeaff;transform:translateY(-1px)}

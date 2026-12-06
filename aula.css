@@ -1,0 +1,43 @@
+/* Página de aula: Energia Cinética */
+.lesson-hero{min-height:275px}
+.lesson-layout{padding-top:34px}
+.lesson-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.lesson-image-grid figure{margin:0;overflow:hidden;border-radius:11px;background:#edf3fb}
+.lesson-image-grid img{display:block;width:100%;height:190px;object-fit:cover}
+.lesson-image-grid figcaption{padding:9px 12px;color:#60738d;font-size:11px;font-weight:700}
+.lesson-emphasis{padding:13px 16px;border-left:3px solid #3471df;background:#fff;border-radius:7px;color:#52647d;font-size:13px;line-height:1.7}
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0}
+.factor-card{padding:19px;border:1px solid #e8edf4;border-radius:11px;background:#fff}
+.factor-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#edf3ff;color:#3471df;font-size:21px}
+.factor-card h3{margin:12px 0 6px;color:#203858;font-size:15px}
+.factor-card p{margin:0;color:#6d7c90;font-size:12px;line-height:1.7}
+.variable-table-wrap{overflow-x:auto;margin:18px 0}
+.variable-table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+.variable-table th{background:#edf3ff;color:#294363}
+.variable-table th,.variable-table td{padding:12px;border-bottom:1px solid #e8edf4}
+.variable-table td{color:#60738d}
+.solution-card{padding:20px;border:1px solid #e5ecf5;border-radius:12px;background:#f8faff;color:#53647b;font-size:13px;line-height:1.7}
+.solution-card>strong{color:#203858}
+.solution-math{margin:13px 0;padding:16px;background:#fff;border-radius:9px;color:#31517d;font:600 16px/1.9 'Nunito Sans',sans-serif}
+.solution-math b{color:#1f8b67;font-size:19px}
+.solution-result{margin-bottom:0}
+.wide-lesson-image{display:block;width:100%;max-height:330px;object-fit:cover;border-radius:12px;margin:18px 0}
+.quiz-panel{padding:26px;background:#f5f8fd;border:1px solid #e9eff8;border-radius:14px;scroll-margin-top:100px}
+.quiz-panel h2{margin:7px 0;color:#142b4a;font:800 25px 'Nunito Sans',sans-serif}
+.quiz-panel>p{font-size:12px;line-height:1.7;color:#68788e}
+.quiz-question{margin:19px 0 0;padding:17px;border:1px solid #e4ebf4;border-radius:10px;background:#fff;min-width:0}
+.quiz-question legend{padding:0 5px;color:#203858;font-size:13px;font-weight:800;line-height:1.5}
+.quiz-question label{display:flex;gap:9px;align-items:flex-start;padding:8px 3px;color:#60738d;font-size:12px;line-height:1.5;cursor:pointer}
+.quiz-question input{accent-color:#3471df;margin-top:2px}
+.quiz-question .feedback{margin:8px 0 0;padding:9px 11px;border-radius:7px;font-size:11px;line-height:1.6}
+.feedback:empty{display:none}
+.feedback.correct{background:#edf8f2;color:#24734f}
+.feedback.incorrect{background:#fff1ef;color:#a4463b}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.quiz-button{border:0;border-radius:8px;padding:12px 17px;background:#2864d7;color:#fff;font-weight:800;font-size:12px;cursor:pointer}
+.quiz-button.secondary{background:#e9eff8;color:#38516f}
+.quiz-button:focus-visible,.quiz-question input:focus-visible{outline:3px solid #9db9e3;outline-offset:2px}
+.quiz-result{font-weight:800;color:#24734f}
+.back-to-unit{display:inline-block;margin:24px 0;color:#3471df;font-size:12px;font-weight:800}
+@media(max-width:760px){.lesson-image-grid img{height:150px}}
+@media(max-width:520px){.lesson-image-grid,.factor-grid{grid-template-columns:1fr}.lesson-image-grid img{height:190px}.quiz-panel{padding:19px}.solution-math{font-size:14px}}
