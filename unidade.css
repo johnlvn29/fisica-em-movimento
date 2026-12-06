@@ -6,3 +6,38 @@
 .lab-active{text-decoration:none;cursor:pointer;transition:.2s}.lab-active:hover{background:#edf4ff;border-color:#9db9e3;transform:translateY(-2px)}
 
 .lesson-access-link{display:inline-block;margin-top:14px;padding:11px 14px;border-radius:8px;background:#edf3ff;color:#2864d7;font-size:11px;font-weight:900;transition:.2s}.lesson-access-link:hover{background:#dfeaff;transform:translateY(-1px)}
+
+
+/* Quiz interativo da unidade Energia Mecânica */
+.energy-quiz{margin:34px 0;padding:28px;background:linear-gradient(145deg,#f4f7ff,#fbfcff);border:1px solid #e3eaf7;border-radius:16px;scroll-margin-top:100px}
+.quiz-heading h2{font:800 26px 'Nunito Sans',sans-serif;color:#142b4a;margin:8px 0}
+.quiz-heading p{font-size:12px;line-height:1.7;color:#68788e;margin:0}
+.quiz-progress{display:flex;align-items:center;gap:14px;margin:24px 0 18px;color:#62738b;font-size:11px;font-weight:800}
+.quiz-progress-track{height:7px;flex:1;background:#e2e9f5;border-radius:20px;overflow:hidden}
+.quiz-progress-track span{display:block;width:20%;height:100%;background:#3471df;border-radius:20px;transition:width .25s}
+.quiz-question-card{padding:22px;background:#fff;border:1px solid #e7edf6;border-radius:12px}
+.quiz-question-card h3{font:800 18px/1.45 'Nunito Sans',sans-serif;color:#1c3556;margin:0 0 17px}
+.quiz-options{display:grid;gap:10px}
+.quiz-option{display:flex;align-items:flex-start;gap:11px;width:100%;padding:13px 14px;border:1px solid #e2e9f3;border-radius:9px;background:#fff;text-align:left;color:#43556e;font:600 12px 'DM Sans',sans-serif;cursor:pointer;transition:.15s}
+.quiz-option:hover:not(:disabled){border-color:#8eafea;background:#f7faff}
+.quiz-option[aria-pressed="true"]{border-color:#3471df;background:#eef4ff;color:#244f9e}
+.quiz-option:disabled{cursor:default;opacity:1}
+.quiz-option-letter{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:7px;background:#edf2fa;color:#49658c;font-weight:900}
+.quiz-option.correct{border-color:#75c6a3;background:#effaf4;color:#246c4c}
+.quiz-option.correct .quiz-option-letter{background:#d9f3e5;color:#247a51}
+.quiz-option.wrong{border-color:#e5a0a0;background:#fff5f4;color:#994b48}
+.quiz-option.wrong .quiz-option-letter{background:#fde4e2;color:#a54c49}
+.quiz-feedback{margin-top:14px;padding:14px 16px;border-radius:9px;font-size:12px;line-height:1.7}
+.quiz-feedback.is-correct{background:#eaf8f0;color:#286b4b;border:1px solid #d4efdf}
+.quiz-feedback.is-wrong{background:#fff4ed;color:#895638;border:1px solid #f3dfd0}
+.quiz-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.quiz-button{border:0;border-radius:9px;padding:13px 18px;background:#2864d7;color:white;font:800 12px 'DM Sans',sans-serif;cursor:pointer}
+.quiz-button:disabled{opacity:.45;cursor:not-allowed}
+.quiz-button-secondary{background:#eaf1ff;color:#2864d7}
+.quiz-result{margin-top:18px;padding:22px;background:#fff;border:1px solid #dfe8f6;border-radius:12px;text-align:center}
+.quiz-result strong{display:block;font:900 30px 'Nunito Sans',sans-serif;color:#2864d7}
+.quiz-result p{font-size:12px;color:#65758b;line-height:1.7}
+@media(max-width:600px){.energy-quiz{padding:19px}.quiz-question-card{padding:17px}.quiz-question-card h3{font-size:16px}.quiz-progress{gap:9px}}
+
+.quiz-source{display:block;margin-bottom:12px;color:#3471df;font-size:10px;font-weight:800;line-height:1.5;letter-spacing:.2px}
+.quiz-question-card h3{line-height:1.6}
