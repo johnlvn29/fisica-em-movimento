@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /respostas_alunos/{respostaId} {
+      // Estudantes podem enviar atividades sem criar conta.
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'nomeAluno', 'turma', 'tipo_atividade', 'atividade', 'respostas', 'data_envio'
+        ]) &&
+        request.resource.data.nomeAluno is string &&
+        request.resource.data.nomeAluno.size() > 1 &&
+        request.resource.data.nomeAluno.size() <= 120 &&
+        request.resource.data.turma is string &&
+        request.resource.data.turma.size() > 0 &&
+        request.resource.data.turma.size() <= 40 &&
+        request.resource.data.tipo_atividade is string &&
+        request.resource.data.atividade is string &&
+        request.resource.data.data_envio == request.time;
+
+      // Somente a conta do professor pode consultar ou alterar registros.
+      allow read, update, delete: if
+        request.auth != null &&
+        request.auth.token.email == 'johnlvn29@gmail.com';
+    }
+  }
+}
