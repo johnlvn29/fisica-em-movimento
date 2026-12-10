@@ -1,4 +1,4 @@
-// Atividade interativa da aula de Energia Cinética
+// Atividade interativa das aulas com questionário de múltipla escolha
 const checkButton = document.getElementById('checkAnswers');
 const resetButton = document.getElementById('resetQuiz');
 const result = document.getElementById('quizResult');
@@ -7,8 +7,9 @@ const questions = [...document.querySelectorAll('.quiz-question')];
 checkButton?.addEventListener('click', () => {
   let score = 0;
   let unanswered = false;
+  const respostas = {};
 
-  questions.forEach((question) => {
+  questions.forEach((question, index) => {
     const selected = question.querySelector('input:checked');
     const feedback = question.querySelector('.feedback');
     const correctAnswer = question.dataset.answer;
@@ -19,6 +20,10 @@ checkButton?.addEventListener('click', () => {
       feedback.className = 'feedback incorrect';
       return;
     }
+
+    const legend = question.querySelector('legend')?.textContent?.trim() || `Questão ${index + 1}`;
+    const selectedLabel = selected.closest('label')?.textContent?.trim() || selected.value;
+    respostas[`questao_${index + 1}`] = { pergunta: legend, alternativa: selected.value, resposta: selectedLabel, correta: selected.value === correctAnswer };
 
     if (selected.value === correctAnswer) {
       score++;
@@ -38,6 +43,14 @@ checkButton?.addEventListener('click', () => {
   result.textContent = `Você acertou ${score} de ${questions.length} questões!`;
   checkButton.hidden = true;
   resetButton.hidden = false;
+  document.dispatchEvent(new CustomEvent('fisica:quiz-concluido', {
+    detail: {
+      atividade: document.querySelector('main h1')?.textContent?.trim() || document.title,
+      respostas,
+      acertos: score,
+      totalQuestoes: questions.length
+    }
+  }));
 });
 
 resetButton?.addEventListener('click', () => {
@@ -50,4 +63,5 @@ resetButton?.addEventListener('click', () => {
   result.textContent = '';
   checkButton.hidden = false;
   resetButton.hidden = true;
+  document.getElementById('firebase-quiz-feedback')?.remove();
 });
