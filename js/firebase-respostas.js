@@ -1,21 +1,6 @@
 import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import { app, db } from "./firebase-config.js";
 
-const auth = getAuth(app);
-let autenticacaoPendente = null;
-
-async function garantirAutenticacaoAnonima() {
-  if (auth.currentUser) return auth.currentUser;
-  if (!autenticacaoPendente) {
-    autenticacaoPendente = signInAnonymously(auth).catch(erro => {
-      autenticacaoPendente = null;
-      throw erro;
-    });
-  }
-  const credencial = await autenticacaoPendente;
-  return credencial.user;
-}
 
 const COLLECTION = "respostas_alunos";
 
@@ -87,7 +72,6 @@ async function registrarAtividade({ tipo, atividade, respostas, acertos, totalQu
   if (Number.isInteger(totalQuestoes)) registro.total_questoes = totalQuestoes;
 
   try {
-    await garantirAutenticacaoAnonima();
     await addDoc(collection(db, COLLECTION), registro);
     return { sucesso: true };
   } catch (erro) {
