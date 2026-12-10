@@ -69,6 +69,7 @@
   const nextButton = document.getElementById("quizNext");
   const result = document.getElementById("quizResult");
   let current = 0, selected = null, score = 0, answered = false;
+  const respostasRegistradas = {};
   const letters = ["A", "B", "C", "D", "E"];
 
   function render() {
@@ -104,6 +105,7 @@
     if (selected === null || answered) return;
     answered = true;
     const q = questions[current], correct = selected === q.answer;
+    respostasRegistradas[`questao_${current + 1}`] = { pergunta: q.question, alternativa: selected, resposta: q.options[selected], correta: correct };
     if (correct) score++;
     area.querySelectorAll(".quiz-option").forEach((button, index) => {
       button.disabled = true;
@@ -123,8 +125,9 @@
       const message = document.createElement("p");
       message.textContent = score === 5 ? "Excelente! Você dominou os desafios de Energia Mecânica!" : score >= 3 ? "Muito bom! Revise as explicações de Volt para fortalecer ainda mais seus conhecimentos." : "Continue estudando! Revise os conteúdos e tente novamente.";
       const retry = document.createElement("button"); retry.type = "button"; retry.className = "quiz-button"; retry.textContent = "Refazer desafio";
-      retry.addEventListener("click", () => { current = 0; score = 0; result.hidden = true; render(); });
+      retry.addEventListener("click", () => { current = 0; score = 0; Object.keys(respostasRegistradas).forEach(key => delete respostasRegistradas[key]); result.hidden = true; document.getElementById("firebase-quiz-feedback")?.remove(); render(); });
       result.append(heading, message, retry);
+      document.dispatchEvent(new CustomEvent("fisica:quiz-concluido", { detail: { atividade: "Quiz final — Energia Mecânica", respostas: { ...respostasRegistradas }, acertos: score, totalQuestoes: questions.length } }));
     }
   });
   nextButton.addEventListener("click", () => { current++; render(); });
