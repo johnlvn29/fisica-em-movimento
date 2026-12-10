@@ -12,9 +12,9 @@ function obterDialogo() {
   dialog.innerHTML = `
     <form id="firebase-identificacao-form" class="firebase-identificacao-form">
       <h2>Identificação do estudante</h2>
-      <p>Informe seus dados para registrar sua atividade.</p>
+      <p>Esta atividade é individual. Informe seu nome e sua turma.</p>
       <label>Nome completo<input name="nomeAluno" autocomplete="name" maxlength="120" required></label>
-      <label>Série / turma<input name="turma" placeholder="Ex.: 1ª Série B" maxlength="40" required></label>
+      <label>Série / turma<input name="turma" value="1ª Série B" placeholder="Ex.: 1ª Série B" maxlength="40" required></label>
       <div class="firebase-dialog-actions">
         <button type="button" data-cancelar>Cancelar</button>
         <button type="submit">Enviar atividade</button>
@@ -80,47 +80,33 @@ async function registrarAtividade({ tipo, atividade, respostas, acertos, totalQu
 }
 
 function prepararLaboratorio() {
-  document.querySelectorAll(".lab-worksheet").forEach((worksheet, index) => {
-    if (worksheet.dataset.firebaseReady) return;
-    worksheet.dataset.firebaseReady = "true";
-    worksheet.querySelectorAll(".answer-lines").forEach((area, i) => {
-      const textarea = document.createElement("textarea");
-      textarea.className = "firebase-answer";
-      textarea.rows = 3;
-      textarea.maxLength = 4000;
-      textarea.placeholder = "Digite sua resposta...";
-      textarea.setAttribute("aria-label", `Resposta da questão ${i + 1}`);
-      area.replaceWith(textarea);
-    });
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "firebase-submit-button";
-    button.textContent = "Enviar respostas deste roteiro";
-    const feedback = document.createElement("p");
-    feedback.className = "firebase-submit-feedback";
-    feedback.setAttribute("aria-live", "polite");
-    worksheet.append(button, feedback);
-
-    button.addEventListener("click", async () => {
-      const campos = [...worksheet.querySelectorAll(".firebase-answer")];
+  document.querySelectorAll(".lab-quiz").forEach(atividade => {
+    if (atividade.dataset.firebaseReady) return;
+    atividade.dataset.firebaseReady = "true";
+    const button = atividade.querySelector(".lab-quiz-submit");
+    const feedback = atividade.querySelector(".lab-quiz-feedback");
+    button?.addEventListener("click", async () => {
+      const campos = [...atividade.querySelectorAll(".lab-quiz-answer")];
       const respostas = {};
-      campos.forEach((campo, i) => respostas[`questao_${i + 1}`] = campo.value.trim());
-      if (campos.every(campo => !campo.value.trim())) {
-        feedback.textContent = "Preencha pelo menos uma resposta antes de enviar.";
+      campos.forEach((campo, i) => {
+        respostas[`questao_${i + 1}`] = campo.value.trim();
+      });
+      const vazias = campos.filter(campo => !campo.value.trim());
+      if (vazias.length) {
+        feedback.textContent = `Ainda faltam ${vazias.length} resposta(s). Complete as questões antes de enviar.`;
+        vazias[0].focus();
         return;
       }
       button.disabled = true;
-      feedback.textContent = "Preparando envio...";
-      const titulo = worksheet.querySelector("h3")?.textContent || `Roteiro ${index + 1}`;
+      feedback.textContent = "Preparando seu envio...";
       const resultado = await registrarAtividade({
         tipo: "experimento",
-        atividade: titulo,
+        atividade: atividade.dataset.activity || "Atividade do laboratório",
         respostas
       });
       button.disabled = false;
       feedback.textContent = resultado.sucesso
-        ? "Respostas enviadas com sucesso! Obrigado."
+        ? "Respostas enviadas com sucesso! Sua atividade foi registrada."
         : resultado.cancelado ? "Envio cancelado." : "Não foi possível enviar. Verifique sua conexão e tente novamente.";
     });
   });
@@ -177,6 +163,7 @@ style.textContent = `
 .firebase-answer{display:block;box-sizing:border-box;width:100%;min-height:82px;margin:8px 0 18px;padding:11px;border:1px solid #d9e1eb;border-radius:8px;font:inherit;resize:vertical}
 .firebase-submit-feedback{font-size:13px;color:#2864a0;margin-top:12px}
 `;
+style.textContent += "\n.lab-quiz{display:grid;gap:14px;margin-top:24px;padding:clamp(17px,3vw,28px);border:1px solid #e2eaf5;border-radius:16px;background:#f8faff}\n.lab-quiz-intro{padding-bottom:8px}\n.lab-quiz-intro h3{font:800 21px 'Nunito Sans',sans-serif;color:#17365d;margin:8px 0}\n.lab-quiz-intro p{font-size:13px;line-height:1.7;color:#68788e}\n.lab-quiz-question{padding:17px 18px;border:1px solid #e3eaf4;border-radius:12px;background:white}\n.lab-quiz-question>span{font-size:10px;font-weight:900;letter-spacing:.08em;color:#3471df}\n.lab-quiz-question>p{font-size:14px;line-height:1.7;color:#263f5f;font-weight:700;margin:8px 0 13px}\n.lab-quiz-answer{display:block;box-sizing:border-box;width:100%;min-height:86px;padding:12px;border:1px solid #d5dfec;border-radius:9px;background:#fbfdff;font:13px/1.6 inherit;color:#263f5f;resize:vertical}\n.lab-quiz-answer:focus{outline:2px solid #9bbaf0;border-color:#3471df}\n.lab-quiz-submit{justify-self:start;border:0;border-radius:9px;padding:13px 20px;background:#2864d7;color:white;font-size:12px;font-weight:900;cursor:pointer}\n.lab-quiz-submit:disabled{opacity:.6;cursor:wait}\n.lab-quiz-feedback{min-height:18px;margin:0;color:#2864a0;font-size:13px;font-weight:700}\n@media(max-width:600px){.lab-quiz{padding:14px}.lab-quiz-question{padding:14px}.lab-quiz-submit{width:100%}}\n";
 document.head.appendChild(style);
 
 prepararLaboratorio();
