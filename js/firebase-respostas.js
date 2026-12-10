@@ -1,0 +1,184 @@
+import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import { db } from "./firebase-config.js";
+
+const COLLECTION = "respostas_alunos";
+
+function obterDialogo() {
+  let dialog = document.getElementById("firebase-identificacao-dialog");
+  if (dialog) return dialog;
+
+  dialog = document.createElement("dialog");
+  dialog.id = "firebase-identificacao-dialog";
+  dialog.innerHTML = `
+    <form id="firebase-identificacao-form" class="firebase-identificacao-form">
+      <h2>Identificação do estudante</h2>
+      <p>Informe seus dados para registrar sua atividade.</p>
+      <label>Nome completo<input name="nomeAluno" autocomplete="name" maxlength="120" required></label>
+      <label>Série / turma<input name="turma" placeholder="Ex.: 1ª Série B" maxlength="40" required></label>
+      <div class="firebase-dialog-actions">
+        <button type="button" data-cancelar>Cancelar</button>
+        <button type="submit">Enviar atividade</button>
+      </div>
+      <p class="firebase-status" aria-live="polite"></p>
+    </form>`;
+  document.body.appendChild(dialog);
+
+  const form = dialog.querySelector("form");
+  dialog.querySelector("[data-cancelar]").addEventListener("click", () => dialog.close("cancel"));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    dialog.close("confirm");
+  });
+  return dialog;
+}
+
+function solicitarIdentificacao() {
+  const dialog = obterDialogo();
+  const form = dialog.querySelector("form");
+  const status = dialog.querySelector(".firebase-status");
+  status.textContent = "";
+  form.querySelector('[name="nomeAluno"]').value = sessionStorage.getItem("fisica_nome") || "";
+  form.querySelector('[name="turma"]').value = sessionStorage.getItem("fisica_turma") || "";
+  dialog.showModal();
+
+  return new Promise(resolve => {
+    dialog.addEventListener("close", function fechar() {
+      dialog.removeEventListener("close", fechar);
+      if (dialog.returnValue !== "confirm") return resolve(null);
+      const dados = new FormData(form);
+      const nomeAluno = String(dados.get("nomeAluno") || "").trim();
+      const turma = String(dados.get("turma") || "").trim();
+      if (!nomeAluno || !turma) return resolve(null);
+      sessionStorage.setItem("fisica_nome", nomeAluno);
+      sessionStorage.setItem("fisica_turma", turma);
+      resolve({ nomeAluno, turma });
+    });
+  });
+}
+
+async function registrarAtividade({ tipo, atividade, respostas, acertos, totalQuestoes }) {
+  const identificacao = await solicitarIdentificacao();
+  if (!identificacao) return { cancelado: true };
+
+  const registro = {
+    ...identificacao,
+    tipo_atividade: tipo,
+    atividade,
+    respostas,
+    data_envio: serverTimestamp()
+  };
+  if (Number.isInteger(acertos)) registro.acertos = acertos;
+  if (Number.isInteger(totalQuestoes)) registro.total_questoes = totalQuestoes;
+
+  try {
+    await addDoc(collection(db, COLLECTION), registro);
+    return { sucesso: true };
+  } catch (erro) {
+    console.error("Falha ao registrar atividade no Firestore:", erro);
+    return { sucesso: false, erro };
+  }
+}
+
+function prepararLaboratorio() {
+  document.querySelectorAll(".lab-worksheet").forEach((worksheet, index) => {
+    if (worksheet.dataset.firebaseReady) return;
+    worksheet.dataset.firebaseReady = "true";
+    worksheet.querySelectorAll(".answer-lines").forEach((area, i) => {
+      const textarea = document.createElement("textarea");
+      textarea.className = "firebase-answer";
+      textarea.rows = 3;
+      textarea.maxLength = 4000;
+      textarea.placeholder = "Digite sua resposta...";
+      textarea.setAttribute("aria-label", `Resposta da questão ${i + 1}`);
+      area.replaceWith(textarea);
+    });
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "firebase-submit-button";
+    button.textContent = "Enviar respostas deste roteiro";
+    const feedback = document.createElement("p");
+    feedback.className = "firebase-submit-feedback";
+    feedback.setAttribute("aria-live", "polite");
+    worksheet.append(button, feedback);
+
+    button.addEventListener("click", async () => {
+      const campos = [...worksheet.querySelectorAll(".firebase-answer")];
+      const respostas = {};
+      campos.forEach((campo, i) => respostas[`questao_${i + 1}`] = campo.value.trim());
+      if (campos.every(campo => !campo.value.trim())) {
+        feedback.textContent = "Preencha pelo menos uma resposta antes de enviar.";
+        return;
+      }
+      button.disabled = true;
+      feedback.textContent = "Preparando envio...";
+      const titulo = worksheet.querySelector("h3")?.textContent || `Roteiro ${index + 1}`;
+      const resultado = await registrarAtividade({
+        tipo: "experimento",
+        atividade: titulo,
+        respostas
+      });
+      button.disabled = false;
+      feedback.textContent = resultado.sucesso
+        ? "Respostas enviadas com sucesso! Obrigado."
+        : resultado.cancelado ? "Envio cancelado." : "Não foi possível enviar. Verifique sua conexão e tente novamente.";
+    });
+  });
+}
+
+function prepararQuizzes() {
+  document.addEventListener("fisica:quiz-concluido", async event => {
+    const detalhe = event.detail || {};
+    const feedback = document.getElementById("firebase-quiz-feedback");
+    if (!detalhe.atividade || !detalhe.respostas) return;
+    let status = feedback;
+    if (!status) {
+      status = document.createElement("p");
+      status.id = "firebase-quiz-feedback";
+      status.className = "firebase-submit-feedback";
+      (document.querySelector(".quiz-panel, .energy-quiz") || document.querySelector("main")).appendChild(status);
+    }
+    status.textContent = "Resultado pronto para ser registrado.";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "firebase-submit-button";
+    button.textContent = "Salvar meu resultado";
+    status.replaceChildren(document.createTextNode("Resultado pronto. "), button);
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      const result = await registrarAtividade({
+        tipo: "quiz",
+        atividade: detalhe.atividade,
+        respostas: detalhe.respostas,
+        acertos: detalhe.acertos,
+        totalQuestoes: detalhe.totalQuestoes
+      });
+      status.textContent = result.sucesso
+        ? "Resultado salvo com sucesso! Obrigado."
+        : result.cancelado ? "Envio cancelado." : "Não foi possível salvar. Tente novamente.";
+    });
+  });
+}
+
+const style = document.createElement("style");
+style.textContent = `
+#firebase-identificacao-dialog{width:min(92vw,440px);border:0;border-radius:16px;padding:0;box-shadow:0 18px 60px #10233b44}
+#firebase-identificacao-dialog::backdrop{background:#10233b99}
+.firebase-identificacao-form{display:grid;gap:13px;padding:25px;font-family:inherit;color:#203858}
+.firebase-identificacao-form h2{margin:0;font-size:21px}
+.firebase-identificacao-form p{margin:0;color:#68788e;font-size:13px}
+.firebase-identificacao-form label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.firebase-identificacao-form input{width:100%;box-sizing:border-box;border:1px solid #ccd6e4;border-radius:8px;padding:11px;font:inherit}
+.firebase-dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:5px}
+.firebase-dialog-actions button,.firebase-submit-button{border:0;border-radius:8px;padding:11px 15px;background:#2864d7;color:white;font-weight:800;cursor:pointer}
+.firebase-dialog-actions [data-cancelar]{background:#e9eef6;color:#30445f}
+.firebase-submit-button{margin-top:12px}
+.firebase-submit-button:disabled{opacity:.6;cursor:wait}
+.firebase-answer{display:block;box-sizing:border-box;width:100%;min-height:82px;margin:8px 0 18px;padding:11px;border:1px solid #d9e1eb;border-radius:8px;font:inherit;resize:vertical}
+.firebase-submit-feedback{font-size:13px;color:#2864a0;margin-top:12px}
+`;
+document.head.appendChild(style);
+
+prepararLaboratorio();
+prepararQuizzes();
+window.FisicaFirebase = { registrarAtividade };
