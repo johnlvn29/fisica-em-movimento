@@ -5,7 +5,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebas
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDu16B3XjPBAwzDQTLcunRG9EbB4Kde0sQ",
+  apiKey: "AIzaSyDu16B3XjPBAwzDQTlCunRG9EbB4Kde0sQ",
   authDomain: "fisica-em-movimento.firebaseapp.com",
   projectId: "fisica-em-movimento",
   storageBucket: "fisica-em-movimento.firebasestorage.app",
